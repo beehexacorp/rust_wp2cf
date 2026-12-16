@@ -1,0 +1,29 @@
+[package]
+name = "wp2cf"
+version = "0.1.0"
+edition = "2021"
+description = "Migrate a public WordPress site to a static site on Cloudflare Workers (Rust edition of wp2cf)"
+license = "MIT"
+repository = "https://github.com/beehexacorp/rust_wp2cf"
+readme = "README.md"
+keywords = ["wordpress", "cloudflare", "static-site", "migration"]
+categories = ["command-line-utilities", "web-programming"]
+
+[[bin]]
+name = "wp2cf"
+path = "src/main.rs"
+
+[dependencies]
+ureq = { version = "2", default-features = false, features = ["tls", "gzip", "brotli"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+indexmap = { version = "2", features = ["serde"] }
+kuchikiki = "0.8"
+html5ever = "0.26"
+regex = "1"
+png = "0.17"
+sha1_smol = "1"
+unicode-normalization = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

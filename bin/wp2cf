@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# wp2cf command line entry point (Rust edition): builds the release binary with cargo when a source is newer than it.
+set -e
+root=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
+export WP2CF_SKILL_DIR="$root/skills/rust_wp2cf"
+bin="$root/target/release/wp2cf"
+if [ ! -x "$bin" ] || [ -n "$(find "$root/src" "$root/Cargo.toml" "$root/skills/rust_wp2cf/scripts/shot.mjs" -newer "$bin" -print -quit)" ]; then
+  cargo=$(command -v cargo || printf '%s/.cargo/bin/cargo' "$HOME")
+  "$cargo" build --release --quiet --manifest-path "$root/Cargo.toml" >&2
+fi
+exec "$bin" "$@"
